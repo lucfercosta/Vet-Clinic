@@ -1,0 +1,346 @@
+html, body {
+  display: flex;
+  flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #516b8f;
+    width: 100%;
+    box-sizing: border-box; 
+    background: #516b8f;
+    margin: 0;
+    padding: 10px 0; 
+}
+
+header h1 {
+    color: white;
+}
+
+header p {
+  color: white;
+}
+
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+
+footer {
+    background: #3F566F;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px 0;
+  }
+
+footer p {
+    color: white;
+}
+
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #3F566F;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+}
+
+.nav-menu-inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 25px;
+
+}
+
+.nav-menu-inner a {
+    color: white;
+    text-decoration: none;
+    font-family: Poppins, sans-serif;
+}
+
+.nav-menu-inner a:hover {
+  text-decoration: underline;
+}
+
+
+
+h1, h2, p, label, a, button, input, .flash, .tables-div tr, .tables-div th {
+    text-align: center;
+    font-family: Poppins, sans-serif;
+    color: #1f2937;
+}
+
+.flash {
+    text-align: center;          
+    font-weight: bold;
+    color: 1f2937;
+    padding: 10px 20px;
+    margin: 10px auto;           
+    border-radius: 8px;
+    width: 400px;
+}
+
+.info-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.tables-div > a {
+  color: #111111;            
+  text-decoration: none;     
+  font-weight: 500;          
+  transition: color 0.2s ease;
+}
+
+.tables-div > a:hover {
+    color: #516b8f;             
+    text-decoration: underline; 
+}
+
+
+
+.tables-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.tables-div .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tables-div table {
+    width: auto;
+    max-width: 100%;
+    table-layout: auto;
+    white-space: nowrap;
+    margin: 0 auto;
+}
+
+.tables-div th, .tables-div td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tables-div th {
+  font-weight: 500;
+  color: white;
+  background: #3F566F;
+}
+
+
+.tables-div th, td {
+    padding: 10px;       
+    border: 1px solid #ccc;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.tables-div .tables-action {
+  display: flex;
+  gap: 6px; 
+}
+
+
+.tables-div .tables-action a {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  color: white;             
+  background-color: #516b8f;  
+  transition: background-color 0.2s ease;
+}
+
+
+.tables-div .tables-action a:hover {
+  background-color: #759ace;
+}
+
+
+
+.forms-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  width: 400px;          
+  margin: 50px auto;     
+}
+
+.forms-div input {
+  width: 100%;           
+  padding: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.forms-div select {
+    margin-bottom: 10px;
+    width: 400px;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.forms-div textarea {
+    height: 125px;
+    width: 395px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.forms-div .forms-action button {
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 200px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: white;                 
+  background-color: #516b8f;    
+  border: none;                 
+  cursor: pointer;              
+  transition: background-color 0.2s ease;
+} 
+
+
+.forms-div .forms-action button:hover {
+  background-color: #759ace;
+}
+
+
+.forms-div .forms-action a {
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 200px;
+  border-radius: 4px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 500;
+  color: white;             
+  background-color: #516b8f;  
+  transition: background-color 0.2s ease;
+}
+
+.forms-div .forms-action a:hover {
+  background-color: #759ace;
+}
+
+
+
+
+.forms-action {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 20px;
+}
+
+.remover-div form{
+    background: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+
+.remover-div .forms-action button {
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 200px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: white;                 
+  background-color: #516b8f;    
+  border: none;                 
+  cursor: pointer;              
+  transition: background-color 0.2s ease;
+} 
+
+
+.remover-div .forms-action button:hover {
+  background-color: #759ace;
+}
+
+
+.remover-div .forms-action a {
+  font-size: 13px;
+  padding: 5px 10px;
+  width: 200px;
+  border-radius: 4px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 500;
+  color: white;             
+  background-color: #516b8f;  
+  transition: background-color 0.2s ease;
+}
+
+.remover-div .forms-action a:hover {
+  background-color: #759ace;
+}
+
+
+
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+
+  .nav-top {
+    display: flex;
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu-inner {
+    display: none;          
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .nav-menu-inner.active {
+    display: flex;          
+  }
+}

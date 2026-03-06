@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="info-div">
+
+    <h2>Perfil</h2>
+    <p>
+        Utilizador: {{ session.username }}
+        <br>
+        Perfil: {{ session.role }}
+        <br>
+
+        {% if session.role == "admin" %}
+        Permissões: pode ver/criar/editar/apagar users, clientes, animais e consultas.
+
+        {% elif session.role == "staff" %}
+        Permissões: pode ver/criar/editar clientes, animais e consultas. Não pode apagar.
+
+        {% else %}
+        Permissões: pode ver os seus dados pessoais, os seus animais e as suas consultas.
+
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

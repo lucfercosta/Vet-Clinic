@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+
+
+
+<div class="tables-div">
+    <h2>Consultas</h2>
+    {% if session.get("role") in ["admin", "staff"] %}
+    <a href="{{ url_for('agendar_consulta') }}">+ Agendar Consulta</a>
+    {% endif %}
+
+    <table class="consultas-table" border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome do Tutor</th>
+                <th>Nome do Animal</th>
+                <th>Data/Hora</th>
+                <th>Motivo</th>
+                <th>Notas</th>
+                <th>Data de Criação</th>
+                {% if session.get("role") in ["admin", "staff"] %}
+                <th>Ações</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for consulta in consultas %}
+            <tr>
+                <td>{{ consulta.id }}</td>
+                <td>{{ consulta.cliente }}</td>
+                <td>{{ consulta.animal }}</td>
+                <td>{{ consulta.data_hora }}</td>
+                <td>{{ consulta.motivo }}</td>
+                <td>{{ consulta.notas }}</td>
+                <td>{{ consulta.created_at }}</td>
+
+                {% if session.get("role") in ["admin", "staff"] %}
+                <td>
+                    <div class="tables-action">
+                        <a href="{{ url_for('editar_consulta', id=consulta.id) }}">Editar</a>
+                        {% if session.get("role") == "admin" %}
+                        <a href="{{ url_for('remover_consulta', id=consulta.id) }}">Remover</a>
+                        {% endif %}
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+{% endblock %}

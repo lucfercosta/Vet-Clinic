@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{%  block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+
+<div class="forms-div">
+    
+    <h2>Editar Consulta</h2>
+    <form method="post">
+
+        <label for="data">Data</label>
+        <input type="date" name="data" value="{{ data }}" required>
+
+        <label for="hora">Hora</label>
+        <input type="time" name="hora" value ="{{ hora }}" required>
+
+        <label for="motivo">Motivo da Consulta</label>
+        <input type="text" name="motivo" placeholder="ex: Hemograma" value="{{ consulta.motivo }}" required>
+
+        <label for="notas">Notas: </label>
+        <textarea name="notas" placeholder="Mais detalhes sobre a consulta" required>{{ consulta.notas }}</textarea>
+
+        <div class="forms-action">
+            <button type="submit">Confirmar</button>
+            <a href="{{ url_for('listar_consultas') }}">Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+
+
+
+{% endblock %}

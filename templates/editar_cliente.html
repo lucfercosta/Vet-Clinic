@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+
+<div class="forms-div">
+    <h2>Editar Cliente</h2>
+    <form class="editar-cliente-form" method="post">
+
+        <label for="nome">Nome do Cliente</label>
+        <input type="text" name="nome" placeholder="Nome" value="{{ cliente.nome }}" required>
+
+        <label for="telefone">Telefone</label>
+        <input type="text" name="telefone" placeholder="Telefone" value="{{ cliente.telefone }}" required>
+
+        <label for="email">Email</label>
+        <input type="text" name="email" placeholder="Email" value="{{ cliente.email }}" required>
+
+        <label for="morada">Morada</label>
+        <input type="text" name="morada" placeholder="Morada" value="{{ cliente.morada }}" required>
+        
+        <div class="forms-action">
+            <button type="submit">Confirmar</button>
+            <a href="{{ url_for('listar_clientes') }}">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

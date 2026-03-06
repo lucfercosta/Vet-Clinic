@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    
+
+<div class="forms-div">
+    <form class="login-form" method="post">
+        <h2>Iniciar Sessão</h2>
+
+        <label for="username">Nome de Utilizador</label>
+        <input type="text" name="username" placeholder="Username" required>
+
+        <label for="password">Palavra-Passe</label>
+        <input type="password" name="password" placeholder="Password" required>
+
+
+
+        <div class="forms-action">
+            <button type="submit">Confirmar</button>
+            <a href="{{ url_for('index') }}">Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

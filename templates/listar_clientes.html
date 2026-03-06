@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+
+
+
+<div class="tables-div">
+    <h2>Clientes</h2>
+    <a href="{{ url_for('registar_cliente') }}">+ Registar Cliente</a>
+    <table class="clientes-table" border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Nome do Tutor</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Morada</th>
+                <th>Data do Registo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.nome}}</td>
+                <td>{{ cliente.telefone }} </td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.morada }}</td>
+                <td>{{ cliente.created_at }}</td>
+                <td>
+                    <div class="tables-action">
+                        <a href="{{ url_for('editar_cliente', id=cliente.id) }}">Editar</a>
+                        {% if session.get("role") == "admin" %}
+                        <a href="{{ url_for('remover_cliente', id=cliente.id) }}">Remover</a>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

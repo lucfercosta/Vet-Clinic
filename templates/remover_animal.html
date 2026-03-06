@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2>Remover Animal</h2>
+
+<div class="remover-div">
+    
+    <form method="post">
+        <p>Tem a certeza que deseja remover <strong>{{ animal.nome }}</strong>?</p>
+
+        <div class="forms-action">
+            <button type="submit">Confirmar</button>
+            <a href="{{ url_for('listar_animais') }}">Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

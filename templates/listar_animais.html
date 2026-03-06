@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+
+
+<div class="tables-div">
+    <h2>Animais</h2>
+    {% if session.get("role") in ["admin", "staff"] %}
+    <a href="{{ url_for("adicionar_animal") }}">+ Novo Animal</a>
+    {% endif %}
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Nome do Animal</th>
+                <th>Espécie</th>
+                <th>Raça</th>
+                <th>Data de Nascimento</th>
+                {% if session.get("role") in ["admin", "staff"] %}
+                <th>Ações</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for animal in animais %}
+            <tr>
+                <td>{{ animal.nome }}</td>
+                <td>{{ animal.especie }}</td>
+                <td>{{ animal.raca }}</td>
+                <td>{{ animal.data_nascimento }}</td>
+                {% if session.get("role") in ["admin", "staff"]%}
+                <td>
+                    <div class="tables-action">
+                        <a href="{{ url_for('editar_animal', id=animal.id) }}">Editar</a> 
+                        {% if session.get("role") == "admin" %}
+                        <a href="{{ url_for('remover_animal', id=animal.id) }}">Remover</a></td>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
